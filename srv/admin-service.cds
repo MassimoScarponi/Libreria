@@ -1,0 +1,21 @@
+using {bookshopv2 as my} from '../db/schema2';
+
+service AdminService {
+    // @(odata:'/admin')
+    entity Books as projection on my.Books{
+        ID,
+        title,
+        descr,
+        author,
+        author.name as author_name,
+        genre,
+        genre.genre as genre_name,
+        stock,
+        price
+    };
+    entity Authors as projection on my.Authors;
+    entity Genres  as projection on my.Genres;
+}
+
+//Abilita creazione e modifica
+annotate AdminService.Books with @odata.draft.enabled;

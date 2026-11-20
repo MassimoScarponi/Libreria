@@ -1,0 +1,41 @@
+@admin_url ='http://localhost:4004/odata/v4/admin'
+
+###GET Customer Books Catalog
+GET http://localhost:4004/odata/v4/catalog/Books?
+Content-Type: application/json
+&$select=ID,title,author
+# &$filter=contains(author,'Bro')
+
+###GET Adim Books Catalog
+GET {{admin_url}}/Books?
+Content-Type: application/json
+&$select=ID,title,author
+# &$filter=contains(author,'Bro')
+
+### Inserisci nuovo libro
+POST http://localhost:4004/odata/v4/admin/Books
+Content-Type: application/json 
+
+{
+    "ID": "6", 
+    "title": "",
+    "descr": "descr6",
+    "author": { "ID": 2 },
+    "author_name": "Charlotte Brontë",
+    "genre" : {"ID": 3},
+    "genre_name": "Romance",
+    "stock" : "15",
+    "price" : 12.25
+}
+
+###GET Customer Books Catalog
+GET http://localhost:4004/odata/v4/catalog/Ordini(1)?$expand=items
+Content-Type: application/json
+# &$select=ID,title,author
+# &$filter=contains(author,'Bro')
+
+### Lucia prova a creare un libro: deve dare 403
+POST http://localhost:4004/admin/Books
+Content-Type: application/json
+Authorization: Basic Lucia:456
+{ "ID": 400, "title": "Prova", "price": 5 }

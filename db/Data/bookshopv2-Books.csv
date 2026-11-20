@@ -1,0 +1,6 @@
+ID, title,             descr , author_ID, author_name, genre_ID, genre_name, stock , price
+1,  Wuthering Heights, descr1, 1        ,            ,  1      ,           , 10    , 9.99
+2,  Jane Eyre        , descr2, 2        ,            ,  2      ,           , 15    , 9.99
+3,  The Raven        , descr3, 3        ,            ,  3      ,           , 2     , 9.99
+4,  Eleonora         , descr4, 4        ,            ,  4      ,           , 70    , 9.99
+5,  Catweazle        , descr5, 1        ,            ,  4      ,           , 43    , 9.99
