@@ -53,7 +53,6 @@ annotate Catalog.Ordini with @(
     ],
 );
 
-
 annotate Catalog.Items with @(UI.LineItem: [
     {Value: order_ID},
     {Value: book_ID},

@@ -9,6 +9,28 @@
   ],
   "main": "webapp/index.html",
   "dependencies": {},
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "matteo.massimiliani@walkinformatica.com": {
+            "password": "123",
+            "roles": [
+              "admin",
+              "user"
+            ]
+          },
+          "Davide": {
+            "password": "456",
+            "roles": [
+              "user"
+            ]
+          }
+        }
+      }
+    }
+  },
   "devDependencies": {
     "@ui5/cli": "^4.0.33",
     "@sap/ux-ui5-tooling": "1",

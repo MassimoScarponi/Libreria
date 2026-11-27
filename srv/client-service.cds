@@ -1,9 +1,7 @@
 using {bookshopv2 as my} from '../db/schema2';
 
 service CatalogService
-//  @(odata:'/browse')
 {
-
   @readonly
   entity Books  as
     projection on my.Books {

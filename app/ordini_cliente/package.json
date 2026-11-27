@@ -14,7 +14,7 @@
       "auth": {
         "kind": "mocked",
         "users": {
-          "Matteo": {
+          "matteo.massimiliani@walkinformatica.com": {
             "password": "123",
             "roles": [
               "admin", "user"
