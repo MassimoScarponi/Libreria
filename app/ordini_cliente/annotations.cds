@@ -58,6 +58,7 @@ annotate Catalog.Items with @(UI.LineItem: [
     {Value: order_ID},
     {Value: book_ID},
     {Value: price},
+    {Value: total_price},
     {Value: quantity}
 ]);
 

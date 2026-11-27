@@ -6,7 +6,7 @@ const { SELECT } = cds.ql;
 module.exports = class AdminService extends cds.ApplicationService {
     init() {
         const { Ordini } = this.entities;
-        const{ Books } = this.entities.Books;
+        const { Books } = this.entities.Books;
         // console.log('AdminService caricato')
         // const { Books, Authors } = this.entities;
 
@@ -30,11 +30,11 @@ module.exports = class AdminService extends cds.ApplicationService {
 
         })
 
-        //         this.after('PATCH', Ordini, req => {
-
-        //             SELECT.
-
-        // })
+        this.after('PATCH', Ordini, async (req) => {
+            const { data } = req.data
+            const book = await SELECT.one.from(Books).columns('ID').where({ title: data })
+            req.data.tot_price = book.price * data.quantity;
+        })
 
         return super.init();
     };
