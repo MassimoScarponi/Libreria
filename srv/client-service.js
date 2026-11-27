@@ -1,9 +1,12 @@
-const cds = require('@sap/cds')
-// const { SELECT } = require('@sap/cds/lib/ql/cds-ql')
+const cds = require('@sap/cds');
+// const { SELECT } = require('@sap/cds/lib/ql/cqn');
+// // const { SELECT } = require('@sap/cds/lib/ql/cds-ql')
+const { SELECT } = cds.ql;
 
 module.exports = class AdminService extends cds.ApplicationService {
     init() {
         const { Ordini } = this.entities;
+        const{ Books } = this.entities.Books;
         // console.log('AdminService caricato')
         // const { Books, Authors } = this.entities;
 
@@ -12,11 +15,27 @@ module.exports = class AdminService extends cds.ApplicationService {
         //         book.title += ' -10% di sconto'
         // })
 
+        //Controllo che il titolo inserito esista
+        this.before(['CREATE', 'UPDATE'], Ordini, async (req) => {
+            const { bookTitle } = req.data
+            if (!bookTitle) return
+            const book = await SELECT.one.from(Books).columns('ID').where({ title: bookTitle })
+            if (!book) return req.error(400, `Libro "${bookTitle}" non trovato`, 'bookTitle')
+            req.data.book_ID = book.ID
+        })
+
         this.before('DELETE', Ordini, req => {
             if (!req.user.is('Admin'))
                 req.error(403, 'Solo un amministratore può cancellare un ordine')
 
         })
+
+        //         this.after('PATCH', Ordini, req => {
+
+        //             SELECT.
+
+        // })
+
         return super.init();
     };
 }

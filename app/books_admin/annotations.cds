@@ -2,17 +2,18 @@ using AdminService from '../../srv/admin-service';
 
 // //Abilita creazione e modifica
 annotate AdminService.Books with @odata.draft.enabled;
+annotate AdminService.Ordini with @odata.draft.enabled;
 
-annotate AdminService.Books with @restrict: [
-    {
-        grant: 'READ',
-        to   : 'authenticated-user'
-    },
-    {
-        grant: '*',
-        to   : 'admin'
-    }
-];
+// annotate AdminService.Books with @restrict: [
+//     {
+//         grant: 'READ',
+//         to   : 'authenticated-user'
+//     },
+//     {
+//         grant: '*',
+//         to   : 'admin'
+//     }
+// ];
 
 annotate AdminService.Books with @(
     UI.SelectionFields     : [
@@ -105,135 +106,42 @@ annotate AdminService.Books with {
     };
 };
 
+// annotate AdminService.Items with {
+//     book @(
+//         title                          : 'Titolo',
+//         mandatory,
+//         Common.Text                    : book.title,
+//         Common.TextArrangement         : #TextOnly,
+//         //Mostra solo il titolo
+//         Common.ValueListWithFixedValues: false,
+//         Common.ValueList               : {
+//             Label          : 'Libri',
+//             CollectionPath : 'Books',
+//             SearchSupported: true,
+//             Parameters     : [
+//                 {
+//                     $Type            : 'Common.ValueListParameterInOut',
+//                     LocalDataProperty: book_ID,
+//                     ValueListProperty: 'ID'
+//                 },
+//                 {
+//                     $Type            : 'Common.ValueListParameterDisplayOnly',
+//                     ValueListProperty: 'title'
+//                 },
+//                 {
+//                     $Type            : 'Common.ValueListParameterIn',
+//                     ValueListProperty: 'quantity'
+//                 },
+//                 {
+//                     $Type            : 'Common.ValueListParameterDisplayOnly',
+//                     ValueListProperty: 'price'
+//                 }
+//             ]
+//         }
+//     )
+// };
+
 //Gestisce l'F4
 annotate AdminService.Authors with @cds.odata.valuelist;
 annotate AdminService.Genres with @cds.odata.valuelist;
-
-// using AdminService as service from '../../srv/admin-service';
-// annotate service.Books with @(
-//     UI.FieldGroup #GeneratedGroup : {
-//         $Type : 'UI.FieldGroupType',
-//         Data : [
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'ID',
-//                 Value : ID,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'title',
-//                 Value : title,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'descr',
-//                 Value : descr,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'author_ID',
-//                 Value : author_ID,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'author_name',
-//                 Value : author_name,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'genre_ID',
-//                 Value : genre_ID,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'genre_name',
-//                 Value : genre_name,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'stock',
-//                 Value : stock,
-//             },
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'price',
-//                 Value : price,
-//             },
-//         ],
-//     },
-//     UI.Facets : [
-//         {
-//             $Type : 'UI.ReferenceFacet',
-//             ID : 'GeneratedFacet1',
-//             Label : 'General Information',
-//             Target : '@UI.FieldGroup#GeneratedGroup',
-//         },
-//     ],
-//     UI.LineItem : [
-//         {
-//             $Type : 'UI.DataField',
-//             Label : 'ID',
-//             Value : ID,
-//         },
-//         {
-//             $Type : 'UI.DataField',
-//             Label : 'title',
-//             Value : title,
-//         },
-//         {
-//             $Type : 'UI.DataField',
-//             Label : 'descr',
-//             Value : descr,
-//         },
-//         {
-//             $Type : 'UI.DataField',
-//             Label : 'author_ID',
-//             Value : author_ID,
-//         },
-//         {
-//             $Type : 'UI.DataField',
-//             Label : 'author_name',
-//             Value : author_name,
-//         },
-//     ],
-// );
-
-// annotate service.Books with {
-//     author @Common.ValueList : {
-//         $Type : 'Common.ValueListType',
-//         CollectionPath : 'Authors',
-//         Parameters : [
-//             {
-//                 $Type : 'Common.ValueListParameterInOut',
-//                 LocalDataProperty : author_ID,
-//                 ValueListProperty : 'ID',
-//             },
-//             {
-//                 $Type : 'Common.ValueListParameterDisplayOnly',
-//                 ValueListProperty : 'name',
-//             },
-//             {
-//                 $Type : 'Common.ValueListParameterDisplayOnly',
-//                 ValueListProperty : 'dateOfBirth',
-//             },
-//         ],
-//     }
-// };
-
-// annotate service.Books with {
-//     genre @Common.ValueList : {
-//         $Type : 'Common.ValueListType',
-//         CollectionPath : 'Genres',
-//         Parameters : [
-//             {
-//                 $Type : 'Common.ValueListParameterInOut',
-//                 LocalDataProperty : genre_ID,
-//                 ValueListProperty : 'ID',
-//             },
-//             {
-//                 $Type : 'Common.ValueListParameterDisplayOnly',
-//                 ValueListProperty : 'genre',
-//             },
-//         ],
-//     }
-// };
+annotate AdminService.Books with @cds.odata.valuelist;

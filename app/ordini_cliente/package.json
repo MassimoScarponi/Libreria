@@ -14,7 +14,7 @@
       "auth": {
         "kind": "mocked",
         "users": {
-          "Mario": {
+          "Matteo": {
             "password": "123",
             "roles": [
               "admin", "user"

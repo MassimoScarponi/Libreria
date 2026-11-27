@@ -15,6 +15,8 @@ service AdminService {
     };
     entity Authors as projection on my.Authors;
     entity Genres  as projection on my.Genres;
+    entity Ordini as projection on my.Ordini;
+    entity Items as projection on my.Items;
 }
 
 //Abilita creazione e modifica

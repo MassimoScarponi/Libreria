@@ -7,6 +7,8 @@ module.exports = class AdminService extends cds.ApplicationService {
         // console.log('AdminService caricato')
         const { Books } = this.entities;
         const { Ordini } = this.entities;
+        // const { User } = this.entities.User;
+        // this.before()
         this.before('CREATE', Books, req => {
             const { title } = req.data
 
