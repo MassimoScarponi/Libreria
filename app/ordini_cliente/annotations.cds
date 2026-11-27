@@ -93,33 +93,14 @@ annotate Catalog.Items with {
                     ValueListProperty: 'price'
                 }
             ]
-            // Parameters                        : [
-            //     {
-            //         $Type            : 'Common.ValueListParameterInOut',
-            //         LocalDataProperty: book_ID,
-            //         ValueListProperty: 'ID'
-            //     },
-            //     {
-            //         $Type            : 'Common.ValueListParameterDisplayOnly',
-            //         ValueListProperty: 'title'
-            //     },
-            //     {
-            //         $Type            : 'Common.ValueListParameterInOut',
-            //         LocalDataProperty: quantity,
-            //         ValueListProperty: 'quantity'
-            //     },
-            //     {
-            //         $Type            : 'Common.ValueListParameterOut',
-            //         ValueListProperty: 'price'
-            //     },
-            //     {
-            //         $Type            : 'Common.ValueListParameterDisplayOnly',
-            //         LocalDataProperty: price,
-            //         ValueListProperty: 'price'
-            //     }
-            // ]
         }
     )
+};
+
+//Auto-refresh the field total_price after calculation in client-service.js
+annotate Catalog.Items with @Common.SideEffects #totale : {
+  SourceProperties : [ price, quantity ],
+  TargetProperties : [ 'total_price' ]
 };
 
 //Stabilisce se mostrare solo il testo (#TextOnly ("Poe")) o testo + ID (#TextFirst( "Poe (11)" ))

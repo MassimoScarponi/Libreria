@@ -6,7 +6,8 @@ const { SELECT } = cds.ql;
 module.exports = class AdminService extends cds.ApplicationService {
     init() {
         const { Ordini } = this.entities;
-        const { Books } = this.entities.Books;
+        const { Books } = this.entities;
+        const { Items } = this.entities;
         // console.log('AdminService caricato')
         // const { Books, Authors } = this.entities;
 
@@ -30,10 +31,26 @@ module.exports = class AdminService extends cds.ApplicationService {
 
         })
 
-        this.after('PATCH', Ordini, async (req) => {
-            const { data } = req.data
-            const book = await SELECT.one.from(Books).columns('ID').where({ title: data })
-            req.data.tot_price = book.price * data.quantity;
+        this.before('PATCH', Items.drafts, async (req) => {
+            const { book_ID, quantity } = req.data
+            if (book_ID === undefined && quantity === undefined) return
+            const con = await SELECT.one.from(req.subject).columns('book_ID', 'quantity')
+
+            ///Controllo che la req abbia entrambi i campi che servono
+
+            //Se BOOK_ID è stato cambiato e si trova nel patch lo prende grazie a ??
+            //altrimenti uso il book_id preso dalla query in con
+            const bookId = book_ID ?? con?.book_ID
+            const quant = quantity ?? con?.quantity
+            if (bookId == null || quant == null) return
+
+            //Recupero il prezzo per singola quantità del libro in input
+            const book = await SELECT.one.from(Books).columns('price').where({ ID: bookId })
+             if (!book) return
+             //Uso l'epressione matematica per correggere gli arrotondamenti
+             //(book.price *  quant * 10^numero_di_decimali_del_campo_di_destinazione) / 10^numero_di_decimali_del_campo_di_destinazione
+             req.data.total_price = Math.round(book.price * quant * 100) / 100
+
         })
 
         return super.init();
